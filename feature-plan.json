@@ -11,6 +11,15 @@
       ],
       "implementation": [],
       "tests": []
+    },
+    {
+      "id": "contact-verification",
+      "title": "Verify contact information in README",
+      "status": "in_progress",
+      "acceptance": [
+        "Verify https://alanvo.net link present",
+        "Verify https://x.com/alanvoasi link present"
+      ]
     }
   ]
 }
