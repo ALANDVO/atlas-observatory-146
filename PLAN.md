@@ -15,6 +15,11 @@ Status: in_progress
 Acceptance:
 - Run checks, fix failures, and implement the next planned feature
 
----
+### contact-verification — Verify contact information in README
 
-Alan Vo · [alanvo.net](https://alanvo.net) · [X: @alanvoasi](https://x.com/alanvoasi)
+Status: in_progress
+
+Acceptance:
+- Verify https://alanvo.net link present
+- Verify https://x.com/alanvoasi link present
+
