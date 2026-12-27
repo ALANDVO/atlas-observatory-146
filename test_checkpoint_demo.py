@@ -21,7 +21,7 @@ class CheckpointDemoTests(unittest.TestCase):
             self.assertEqual(selected['id'], 'next')
             self.assertEqual(selected['acceptance_item'], 'first')
 
-    def test_empty_or_malformed_plan_is_not_a_gate(self):
+    def test_malformed_plan_is_not_a_gate(self):
         with tempfile.TemporaryDirectory() as d:
             p = pathlib.Path(d)
             # Empty list
@@ -34,6 +34,20 @@ class CheckpointDemoTests(unittest.TestCase):
             (p / 'feature-plan.json').write_text(json.dumps({'other': 'value'}))
             self.assertIsNone(next_demo_slice(p))
 
-
-if __name__ == '__main__':
-    unittest.main()
+    def test_in_progress_current_feature_is_selected(self):
+        """Verify that when current_feature matches an in_progress feature,
+        that feature is selected (not skipped over)."""
+        with tempfile.TemporaryDirectory() as d:
+            p = pathlib.Path(d)
+            (p / 'feature-plan.json').write_text(json.dumps({
+                'current_feature': 'middle',
+                'features': [
+                    {'id': 'first', 'status': 'done', 'acceptance': ['done']},
+                    {'id': 'middle', 'status': 'in_progress', 'acceptance': ['step1', 'step2']},
+                    {'id': 'last', 'status': 'planned', 'acceptance': ['first', 'second']}
+                ]
+            }))
+            selected = next_demo_slice(p)
+            # Should select the 'middle' feature (current_feature match)
+            self.assertEqual(selected['id'], 'middle')
+            self.assertEqual(selected['acceptance_item'], 'step1')
