@@ -17,9 +17,10 @@ Acceptance:
 
 ### contact-verification — Verify contact information in README
 
-Status: in_progress
+Status: done
 
 Acceptance:
 - Verify https://alanvo.net link present
 - Verify https://x.com/alanvoasi link present
+- Verify links are well-formed URLs
 
