@@ -15,10 +15,11 @@
     {
       "id": "contact-verification",
       "title": "Verify contact information in README",
-      "status": "in_progress",
+      "status": "done",
       "acceptance": [
         "Verify https://alanvo.net link present",
-        "Verify https://x.com/alanvoasi link present"
+        "Verify https://x.com/alanvoasi link present",
+        "Verify links are well-formed URLs"
       ]
     }
   ]
